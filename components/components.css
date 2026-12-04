@@ -1,0 +1,74 @@
+/* ============================================================
+   Circuit Flash + Neon Reveal — base styles
+   ============================================================ */
+
+/* ---------- Circuit Flash ---------- */
+.cf { position: relative; isolation: isolate; overflow: hidden; }
+.cf__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.cf__content { position: relative; z-index: 1; }
+
+/* ---------- Neon Reveal ---------- */
+.nr { position: relative; isolation: isolate; }
+.nr__content { position: relative; z-index: 1; }
+.nr__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  z-index: 2; pointer-events: none; mix-blend-mode: screen;
+}
+
+/* ---------- Terminal Rain ---------- */
+.tr { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; }
+.tr__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.tr__content { position: relative; z-index: 1; }
+
+/* ---------- Passage Gallery ---------- */
+.pg { position: relative; overflow: hidden; background: var(--pg-bg, #000); isolation: isolate; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pg__stage { position: absolute; inset: 0; overflow: hidden; perspective-origin: 50% 50%; }
+.pg__world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.pg__tile, .pg__plane { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: visible; will-change: transform, opacity; }
+.pg__tile--accent { background: linear-gradient(var(--a, 135deg), var(--pg-c1), var(--pg-c2)); }
+.pg__tile--photo { cursor: zoom-in; }
+.pg__face {
+  position: absolute; inset: 0; margin: 0; overflow: hidden; background: #111;
+  box-shadow: 0 0 0 1px rgba(244,240,220,.18);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s;
+  filter: brightness(.88) saturate(.95);
+}
+.pg__tile--photo:hover .pg__face { transform: translateZ(calc(18px * var(--pg-hover, 1))); filter: brightness(calc(1 + .15 * var(--pg-hover, 1))); box-shadow: 0 0 0 2px var(--pg-c1); }
+.pg__face img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.pg__face figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: .7em .9em .65em;
+  background: linear-gradient(0deg, rgba(0,0,0,.92), rgba(0,0,0,.55) 70%, transparent);
+  color: #F4F0DC; font: 500 1em/1.35 "JetBrains Mono", ui-monospace, monospace;
+}
+.pg__face figcaption b, .pg__focus figcaption b { display: block; color: var(--pg-c1); font-weight: 700; letter-spacing: .06em; margin-bottom: .2em; }
+.pg__plane {
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--pg-line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--pg-line) 1px, transparent 1px);
+}
+.pg__plane--left  { -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent); mask-image: linear-gradient(90deg, #000 30%, transparent); }
+.pg__plane--right { -webkit-mask-image: linear-gradient(270deg, #000 30%, transparent); mask-image: linear-gradient(270deg, #000 30%, transparent); }
+.pg__plane--floor { -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); }
+.pg__plane--ceil  { -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+
+.pg__content { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; text-align: center; }
+.pg__content a, .pg__content button { pointer-events: auto; }
+.pg__hud {
+  position: absolute; z-index: 3; left: 20px; bottom: 20px; max-width: min(520px, calc(100% - 40px));
+  font: 500 13px/1.5 "JetBrains Mono", ui-monospace, monospace; color: #F4F0DC; pointer-events: none;
+  background: rgba(0,0,0,.72); padding: 10px 14px; box-shadow: inset 3px 0 0 var(--pg-c1);
+}
+.pg__hud:empty, .pg__hud-n:empty { display: none; }
+.pg__hud-n { display: block; color: var(--pg-c1); font-weight: 700; letter-spacing: .06em; }
+
+.pg__focus {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 6vh 6vw;
+  background: rgba(0,0,0,0); transition: background .3s; cursor: zoom-out;
+}
+.pg__focus.is-open { background: rgba(0,0,0,.82); }
+.pg__focus-fig { margin: 0; max-width: min(92vw, 760px); transition: transform .45s cubic-bezier(.2,.8,.2,1); transform-origin: center; }
+.pg__focus-fig img { display: block; max-width: 100%; max-height: 74vh; width: auto; margin: 0 auto; box-shadow: 0 0 0 2px var(--pg-c1), 0 30px 80px rgba(0,0,0,.6); }
+.pg__focus figcaption { margin-top: 14px; color: #F4F0DC; font: 500 14px/1.5 "JetBrains Mono", ui-monospace, monospace; text-align: left; opacity: 0; transition: opacity .3s .15s; }
+.pg__focus.is-open figcaption { opacity: 1; }
+.pg__sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
